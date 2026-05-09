@@ -1,0 +1,58 @@
+# Differential equation
+def f(t, i):
+    """The differential equation di/dt = 20 - 5i"""
+    return 20 - 5 * i
+
+
+# RK4 Method
+def runge_kutta_4th_order(t0, i0, tn, n):
+    """
+    Solves ODE using RK4 method.
+
+    t0, i0 : initial conditions
+    tn     : final time
+    n      : number of steps
+    """
+
+    h = (tn - t0) / n   # Step size
+
+    t = t0
+    i = i0
+
+    print(f"{'Step':<10}{'t':<10}{'Current (i)':<15}")
+    print("-" * 35)
+    print(f"{0:<10}{t:<10.2f}{i:<15.6f}")
+
+    for step in range(1, n + 1):
+
+        k1 = h * f(t, i)
+        k2 = h * f(t + h/2, i + k1/2)
+        k3 = h * f(t + h/2, i + k2/2)
+        k4 = h * f(t + h, i + k3)
+
+        # Update current
+        i = i + (k1 + 2*k2 + 2*k3 + k4) / 6
+
+        # Update time
+        t = t + h
+
+        print(f"{step:<10}{t:<10.2f}{i:<15.6f}")
+
+    return i
+
+
+# Parameters
+initial_t = 0.0
+initial_i = 0.0
+target_t = 0.1
+steps = 1
+
+# Calculate
+final_current = runge_kutta_4th_order(
+    initial_t,
+    initial_i,
+    target_t,
+    steps
+)
+
+print(f"\nThe current after {target_t}s is: {final_current:.6f} A")
